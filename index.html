@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Dynamics | Holistic Wellness & Healing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --deep-sage: #5d737e; 
+            --gold: #b8962d; 
+            --zen-white: #fdfbf7; 
+            --text: #2c3e50; 
+            --soft-gray: #f4f4f4;
+        }
+
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: var(--zen-white); 
+            color: var(--text); 
+            margin: 0; 
+            line-height: 1.6; 
+        }
+
+        /* Header Section */
+        header { 
+            padding: 80px 20px; 
+            background: white; 
+            text-align: center; 
+            border-bottom: 1px solid var(--soft-gray);
+        }
+
+        .logo { 
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem; 
+            letter-spacing: 10px; 
+            font-weight: 300; 
+            margin: 0; 
+            color: var(--deep-sage);
+            text-transform: uppercase;
+        }
+
+        .sub-nav { 
+            margin: 15px 0; 
+            font-size: 0.8rem; 
+            letter-spacing: 4px; 
+            color: var(--gold); 
+            text-transform: uppercase;
+        }
+
+        .welcome-msg {
+            max-width: 600px;
+            margin: 35px auto 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Booking Card */
+        .container { 
+            max-width: 650px; 
+            margin: -40px auto 100px; 
+            background: white; 
+            padding: 50px; 
+            border-radius: 2px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--gold);
+        }
+
+        h2 { 
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400; 
+            text-align: center; 
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--deep-sage);
+        }
+
+        /* Form Styling */
+        form { display: grid; gap: 25px; }
+        .field-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-size: 0.7rem; font-weight: 600; color: var(--deep-sage); text-transform: uppercase; letter-spacing: 2px; }
+        
+        input, select, textarea { 
+            padding: 16px; 
+            border: 1px solid #e0e0e0; 
+            font-size: 1rem; 
+            font-family: inherit;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: #fffdf9;
+        }
+
+        /* Price Calculation Display */
+        .price-box { 
+            background: #fcfaf5; 
+            padding: 25px; 
+            text-align: center; 
+            border: 1px solid #eee;
+            margin: 10px 0;
+        }
+
+        .price-label { font-size: 0.7rem; color: #999; text-transform: uppercase; margin-bottom: 8px; display: block; letter-spacing: 1px; }
+        .price-val { font-size: 1.8rem; font-weight: 300; color: var(--text); }
+
+        /* Button Styling */
+        .btn { 
+            background: var(--deep-sage); 
+            color: white; 
+            border: none; 
+            padding: 22px; 
+            font-size: 0.9rem; 
+            letter-spacing: 4px; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: all 0.4s ease;
+        }
+
+        .btn:hover { 
+            background: var(--gold); 
+            letter-spacing: 6px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--soft-gray);
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            color: #888;
+        }
+
+        .affirmation {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+
+        /* Success Message Popup */
+        #successPopup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            box-shadow: 0 0 100px rgba(0,0,0,0.2);
+            z-index: 1000;
+            text-align: center;
+            width: 80%;
+            max-width: 400px;
+        }
+
+        @media (max-width: 600px) {
+            .container { margin: 20px; padding: 30px; }
+            .logo { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 class="logo">Aura Dynamics</h1>
+    <div class="sub-nav">Wellness • Healing • Gratitude • Therapy</div>
+    <p class="welcome-msg">
+        "Your journey isn't about becoming someone new, but about unlearning everything that isn't you. 
+        Step into a sacred space where we align your energy and guide you back to your truest self."
+    </p>
+</header>
+
+<div class="container">
+    <h2>Request a Session</h2>
+    
+    <form id="auraForm" action="PASTE_YOUR_SHEET_MONKEY_URL_HERE" method="POST">
+        
+        <div class="field-group">
+            <label>Focus Area</label>
+            <select name="Focus_Area" required>
+                <option value="Pranic Healing">Pranic Healing & Energy Restoration</option>
+                <option value="Chakra Cleansing">Deep Chakra Cleansing</option>
+                <option value="Psychic Reading">Psychic Reading (3 Questions)</option>
+                <option value="Meditation">Guided Meditation & Mindfulness</option>
+                <option value="Holistic Therapy">Holistic Therapy & Healing</option>
+            </select>
+        </div>
+
+        <div class="field-group">
+            <label>Select Your Path (Packages)</label>
+            <select name="Package" id="planSelect" onchange="updatePrice()" required>
+                <option value="10">The Spark: 1 Session (10€ / 1000₹)</option>
+                <option value="25">The Alignment: 3 Sessions (25€ / 2500₹)</option>
+                <option value="45">The Transformation: 5 Sessions + 1 Free (45€ / 4500₹)</option>
+                <option value="30">Monthly Zen Membership (30€ / 3000₹)</option>
+            </select>
+        </div>
+
+        <div class="price-box">
+            <span class="price-label">Estimated Investment</span>
+            <span class="price-val" id="priceDisplay">10€ (1000₹)</span>
+        </div>
+
+        <div class="field-group">
+            <label>Your Intent / Questions</label>
+            <textarea name="Customer_Intent" rows="4" placeholder="How can I help you find clarity today?" required></textarea>
+        </div>
+
+        <div class="field-group">
+            <label>Preferred Date & Time</label>
+            <input type="datetime-local" name="Requested_Time" required>
+        </div>
+
+        <div class="field-group">
+            <label>Email Address</label>
+            <input type="email" name="Customer_Email" placeholder="yourname@email.com" required>
+        </div>
+
+        <input type="hidden" name="Status" value="NEW">
+
+        <div style="font-size: 0.8rem; margin: 10px 0;">
+            <input type="checkbox" required> I am ready to begin my journey.
+        </div>
+
+        <button type="submit" class="btn">Send Request</button>
+    </form>
+</div>
+
+<div id="successPopup">
+    <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold);">Intent Received</h3>
+    <p>Thank you for reaching out to Aura Dynamics. Your information has been securely logged.</p>
+    <p><strong>I will review your request and email you personally with confirmation and next steps.</strong></p>
+    <button onclick="window.location.reload()" class="btn" style="padding: 10px 20px; font-size: 0.7rem;">Close</button>
+</div>
+
+<div class="footer">
+    <div class="affirmation">"I am grateful for where I am, and excited for where I am going."</div>
+    &copy; 2026 AURA DYNAMICS | WELLNESS • HOLISTIC • GRATITUDE<br>
+    Inquiries: ithemagicaura@gmail.com
+</div>
+
+<script>
+    function updatePrice() {
+        const selection = document.getElementById('planSelect').value;
+        const display = document.getElementById('priceDisplay');
+        
+        if(selection == "10") display.innerText = "10€ (1000₹)";
+        if(selection == "25") display.innerText = "25€ (2500₹)";
+        if(selection == "45") display.innerText = "45€ (4500₹)";
+        if(selection == "30") display.innerText = "30€ (3000₹)";
+    }
+
+    const form = document.getElementById('auraForm');
+    form.onsubmit = function() {
+        // This shows the success popup after the data is sent
+        setTimeout(() => {
+            document.getElementById('successPopup').style.display = 'block';
+            document.querySelector('.container').style.opacity = '0.2';
+        }, 1000);
+    };
+</script>
+
+</body>
+</html>
